@@ -1,47 +1,33 @@
 import type { Metadata } from 'next';
 import JsonLd from '../../components/JsonLd';
 import SiteChrome from '../../components/SiteChrome';
-import ProcessPageContent from '../../components/seo-pages/ProcessPageContent';
-import { breadcrumbJsonLd, SITE_NAME, SITE_URL, webPageJsonLd } from '../../seo';
+import { Process } from '../../components/sections/Process';
+import { Standards } from '../../components/sections/Standards';
+import { CtaBand } from '../../components/sections/CtaBand';
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '../../seo';
 
-const pageDescription =
-  'See the Aptimark Solutions process for discovery, design, development, launch, SEO validation, and performance-minded delivery.';
+const title = 'How We Work — Our Project Process';
+const description =
+  'From a free intro call to launch and ongoing support: the five steps of an Aptimark project, and what you get at each one.';
 
-export const metadata: Metadata = {
-  title: 'Website Design & Development Process',
-  description: pageDescription,
-  alternates: {
-    canonical: `${SITE_URL}/process`,
-  },
-  openGraph: {
-    title: `Website Design & Development Process | ${SITE_NAME}`,
-    description: pageDescription,
-    url: `${SITE_URL}/process`,
-    siteName: SITE_NAME,
-    type: 'website',
-    images: ['/white_aptimark.png'],
-  },
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/process' });
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Process', path: '/process' },
+];
 
 export default function ProcessPage() {
-  const breadcrumbItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Process', path: '/process' },
-  ];
-
   return (
-    <SiteChrome breadcrumbItems={breadcrumbItems}>
-      <JsonLd
-        data={[
-          webPageJsonLd({
-            name: 'Website Design & Development Process',
-            description: pageDescription,
-            path: '/process',
-          }),
-          breadcrumbJsonLd(breadcrumbItems),
-        ]}
-      />
-      <ProcessPageContent />
+    <SiteChrome breadcrumbItems={crumbs}>
+      <JsonLd data={[webPageJsonLd({ name: title, description, path: '/process' }), breadcrumbJsonLd(crumbs)]} />
+      <div className="-mt-10 sm:-mt-14">
+        <Process headingAs="h1" />
+      </div>
+      <Standards />
+      <div className="pt-24 sm:pt-32">
+        <CtaBand />
+      </div>
     </SiteChrome>
   );
 }

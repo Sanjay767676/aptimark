@@ -1,61 +1,45 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Archivo, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import JsonLd from '../components/JsonLd';
-import {
-  localBusinessJsonLd,
-  organizationJsonLd,
-  SITE_DESCRIPTION,
-  SITE_LOGO_URL,
-  SITE_NAME,
-  SITE_URL,
-  speakableSchema,
-  websiteJsonLd,
-} from '../seo';
+import { MotionProvider } from '../components/motion';
+import { organizationJsonLd, SITE_DESCRIPTION, SITE_LOGO_URL, SITE_NAME, SITE_URL, websiteJsonLd } from '../seo';
 import '../index.css';
+
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' });
+const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap' });
+const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', weight: ['400', '500'] });
+
+const defaultTitle = `${SITE_NAME} — AI, Software, Websites & Automation in Coimbatore`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} | SEO-Friendly Web Design, Development & Digital Services in Coimbatore`,
-    template: `%s | ${SITE_NAME}`,
-  },
+  title: { default: defaultTitle, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   keywords: [
+    'AI chatbot development Coimbatore',
+    'AI integration for websites',
+    'CRM software Coimbatore',
+    'HRM software',
+    'LMS development',
+    'GST billing software',
+    'e-way billing software',
+    'e-commerce website development',
+    'business automation',
+    'website development Coimbatore',
     'Aptimark Solutions',
-    'web development Coimbatore',
-    'SEO services Tamil Nadu',
-    'Next.js development India',
-    'website design Coimbatore',
-    'digital services India',
-    'SEO-friendly websites',
-    'web app development',
-    'legacy refactoring',
-    'custom IT solutions',
-    'React development',
-    'TypeScript development',
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  alternates: {
-    canonical: `${SITE_URL}/`,
-    languages: {
-      'en-IN': `${SITE_URL}/`,
-    },
-  },
+  alternates: { canonical: `${SITE_URL}/`, languages: { 'en-IN': `${SITE_URL}/` } },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   openGraph: {
-    title: `${SITE_NAME} | SEO-Friendly Web Design, Development & Digital Services in Coimbatore`,
+    title: defaultTitle,
     description: SITE_DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
@@ -63,26 +47,28 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     images: [SITE_LOGO_URL],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${SITE_NAME} | SEO-Friendly Web Design, Development & Digital Services in Coimbatore`,
-    description: SITE_DESCRIPTION,
-    images: [SITE_LOGO_URL],
-    creator: '@aptimark',
+  twitter: { card: 'summary_large_image', title: defaultTitle, description: SITE_DESCRIPTION, images: [SITE_LOGO_URL] },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: '/apple-icon.png',
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#f6f4ef',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN">
-      <head>
-        <link rel="icon" href="/favicon.png" sizes="any" />
-        <link rel="apple-touch-icon" href="/favicon.png" />
-        <meta name="theme-color" content="#1B2A4A" />
-      </head>
+    <html lang="en-IN" className={`${archivo.variable} ${grotesk.variable} ${jetbrains.variable}`}>
       <body>
-        <JsonLd data={[organizationJsonLd, websiteJsonLd, localBusinessJsonLd, speakableSchema()]} />
-        {children}
+        <JsonLd data={[organizationJsonLd, websiteJsonLd]} />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

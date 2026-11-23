@@ -1,49 +1,31 @@
 import type { Metadata } from 'next';
 import JsonLd from '../../components/JsonLd';
 import SiteChrome from '../../components/SiteChrome';
-import PortfolioPageContent from '../../components/seo-pages/PortfolioPageContent';
-import { breadcrumbJsonLd, portfolioJsonLd, SITE_NAME, SITE_URL, webPageJsonLd } from '../../seo';
-import { PORTFOLIO_DATA } from '../../data';
+import { HonestWork } from '../../components/sections/HonestWork';
+import { ServicesOverview } from '../../components/sections/Services';
+import { CtaBand } from '../../components/sections/CtaBand';
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from '../../seo';
 
-const pageDescription =
-  'Browse Aptimark Solutions portfolio case studies, outcomes, and selected work across fintech, e-commerce, performance design, and web app delivery.';
+const title = 'Our Clients';
+const description =
+  'Aptimark Solutions works with 7+ active clients across AI, software, websites, and automation — with support after launch.';
 
-export const metadata: Metadata = {
-  title: 'Portfolio Case Studies & Selected Work',
-  description: pageDescription,
-  alternates: {
-    canonical: `${SITE_URL}/portfolio`,
-  },
-  openGraph: {
-    title: `Portfolio Case Studies & Selected Work | ${SITE_NAME}`,
-    description: pageDescription,
-    url: `${SITE_URL}/portfolio`,
-    siteName: SITE_NAME,
-    type: 'website',
-    images: ['/white_aptimark.png'],
-  },
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/portfolio' });
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Clients', path: '/portfolio' },
+];
 
 export default function PortfolioPage() {
-  const breadcrumbItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Portfolio', path: '/portfolio' },
-  ];
-
   return (
-    <SiteChrome breadcrumbItems={breadcrumbItems}>
-      <JsonLd
-        data={[
-          webPageJsonLd({
-            name: 'Portfolio Case Studies & Selected Work',
-            description: pageDescription,
-            path: '/portfolio',
-          }),
-          breadcrumbJsonLd(breadcrumbItems),
-          portfolioJsonLd(PORTFOLIO_DATA),
-        ]}
-      />
-      <PortfolioPageContent />
+    <SiteChrome breadcrumbItems={crumbs}>
+      <JsonLd data={[webPageJsonLd({ name: title, description, path: '/portfolio' }), breadcrumbJsonLd(crumbs)]} />
+      <div className="-mt-10 sm:-mt-14 [&>section]:border-t-0 [&>section]:bg-transparent">
+        <HonestWork headingAs="h1" />
+      </div>
+      <ServicesOverview />
+      <CtaBand />
     </SiteChrome>
   );
 }

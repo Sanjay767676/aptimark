@@ -1,57 +1,37 @@
 import type { Metadata } from 'next';
 import JsonLd from '../../components/JsonLd';
 import SiteChrome from '../../components/SiteChrome';
-import ServicesPageContent from '../../components/seo-pages/ServicesPageContent';
-import {
-  breadcrumbJsonLd,
-  EXPANDED_SERVICE_FAQS,
-  faqJsonLd,
-  serviceCatalogJsonLd,
-  SITE_NAME,
-  SITE_URL,
-  webPageJsonLd,
-} from '../../seo';
+import { PageHero } from '../../components/sections/PageHero';
+import { ServicesDetailed } from '../../components/sections/Services';
+import { Faq } from '../../components/sections/Faq';
+import { CtaBand } from '../../components/sections/CtaBand';
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceCatalogJsonLd, webPageJsonLd } from '../../seo';
 
-const pageDescription =
-  'Explore Aptimark Solutions services for SEO-friendly web design, Next.js development, app development, legacy refactoring, and custom IT systems.';
+const title = 'AI, Software, Website & Automation Services in Coimbatore';
+const description =
+  'Custom chatbots, AI integration, headless SaaS, LMS, CRM, HRM, GST billing and e-way billing software, websites, and business automation from Aptimark Solutions.';
 
-export const metadata: Metadata = {
-  title: 'SEO-Friendly Web Design & Development Services',
-  description: pageDescription,
-  alternates: {
-    canonical: `${SITE_URL}/services`,
-  },
-  openGraph: {
-    title: `SEO-Friendly Web Design & Development Services | ${SITE_NAME}`,
-    description: pageDescription,
-    url: `${SITE_URL}/services`,
-    siteName: SITE_NAME,
-    type: 'website',
-    images: ['/white_aptimark.png'],
-  },
-};
+export const metadata: Metadata = pageMetadata({ title, description, path: '/services' });
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+];
 
 export default function ServicesPage() {
-  const breadcrumbItems = [
-    { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-  ];
-
   return (
-    <SiteChrome breadcrumbItems={breadcrumbItems}>
-      <JsonLd
-        data={[
-          webPageJsonLd({
-            name: 'SEO-Friendly Web Design & Development Services',
-            description: pageDescription,
-            path: '/services',
-          }),
-          breadcrumbJsonLd(breadcrumbItems),
-          serviceCatalogJsonLd(),
-          faqJsonLd(EXPANDED_SERVICE_FAQS),
-        ]}
+    <SiteChrome breadcrumbItems={crumbs}>
+      <JsonLd data={[webPageJsonLd({ name: title, description, path: '/services' }), breadcrumbJsonLd(crumbs), serviceCatalogJsonLd(), faqJsonLd()]} />
+      <PageHero
+        eyebrow="Services"
+        title="Everything we build, in one place."
+        intro="AI solutions, business software, websites, and automation — each quoted individually after a free call, at a low cost and with support after launch."
       />
-      <ServicesPageContent />
+      <div className="container-x">
+        <ServicesDetailed />
+      </div>
+      <Faq />
+      <CtaBand />
     </SiteChrome>
   );
 }
