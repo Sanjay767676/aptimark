@@ -50,7 +50,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: defaultTitle, description: SITE_DESCRIPTION, images: [SITE_LOGO_URL] },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.png', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/white_aptimark.png', type: 'image/png', media: '(prefers-color-scheme: dark)' },
       { url: '/icon.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: '/apple-icon.png',
